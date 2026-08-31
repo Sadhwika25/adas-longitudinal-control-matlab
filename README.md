@@ -1,11 +1,11 @@
-# ADAS Longitudinal Vehicle Control & Collision Avoidance Simulation (MATLAB)
+# ADAS Longitudinal Vehicle Control & Collision Avoidance Simulation (MATLAB & Simulink)
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2020b%2B-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Domain](https://img.shields.io/badge/Domain-Automotive%20%7C%20ADAS%20%7C%20Control%20Systems-orange.svg)
-![Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)
+![Simulink](https://img.shields.io/badge/Simulink-Stateflow-orange.svg)
+![Domain](https://img.shields.io/badge/Domain-Automotive%20%7C%20ADAS%20%7C%20Control%20Systems-green.svg)
+![License](https://img.shields.io/badge/License-MIT-brightgreen.svg)
 
-A closed-loop, discrete-time **1D Longitudinal Vehicle Dynamics & ADAS Simulation** in MATLAB. The system integrates **Adaptive Cruise Control (ACC)** and **Autonomous Emergency Braking (AEB)** with strict priority state-machine switching, dynamic headway policies (ISO 15622), and Time-to-Collision (TTC) risk assessment across 6 dynamic traffic scenarios.
+A closed-loop, discrete-time **1D Longitudinal Vehicle Dynamics & ADAS Simulation** implemented in **MATLAB** and **Simulink/Stateflow**. The system integrates **Adaptive Cruise Control (ACC)** and **Autonomous Emergency Braking (AEB)** with strict priority state-machine switching, dynamic headway policies (ISO 15622), and Time-to-Collision (TTC) risk assessment across 6 dynamic traffic scenarios.
 
 ---
 
@@ -17,6 +17,7 @@ A closed-loop, discrete-time **1D Longitudinal Vehicle Dynamics & ADAS Simulatio
   - `State 2: Safe-Gap Following` — Proportional-Derivative (PD) distance error and relative velocity damping.
   - `State 3: Autonomous Emergency Braking (AEB)` — Safety-critical override commanding maximum deceleration ($-7.0\text{ m/s}^2$).
 - **Dynamic Headway Formulation:** ISO 15622 constant time-gap policy ($d_{\text{safe}} = d_0 + T_h \cdot v$).
+- **Simulink & Stateflow Integration:** Includes an automated builder script (`build_acc_simulink_model.m`) to generate and simulate the complete `.slx` block diagram and Stateflow chart.
 - **Actuator Realism:** Physical saturation bounds ($-7.0\text{ to }+2.5\text{ m/s}^2$) and slew-rate limiting (jerk constraint $\le 8.0\text{ m/s}^3$).
 - **Multi-Scenario Validation:** Tested against 6 distinct traffic profiles with automated performance metric extraction and **0% collision rate**.
 
@@ -41,7 +42,7 @@ A closed-loop, discrete-time **1D Longitudinal Vehicle Dynamics & ADAS Simulatio
                              │
                              ▼
              ┌───────────────────────────────┐
-             │      ADAS State Machine       │
+             │    Stateflow State Machine    │
              │                               │
              │  Priority 1: TTC < 1.5s       │
              │              ──► STATE 3: AEB │
@@ -93,19 +94,21 @@ Running `adas_longitudinal_sim.m` produces a 5-panel telemetry figure for every 
 
 ---
 
-## 🚀 How to Run
+## 🚀 How to Run in MATLAB
 
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/<YOUR_GITHUB_USERNAME>/adas-longitudinal-control-matlab.git
+1. Clone this repository in MATLAB (or MATLAB Online):
+   ```matlab
+   !git clone https://github.com/Sadhwika25/adas-longitudinal-control-matlab.git
    cd adas-longitudinal-control-matlab
    ```
-2. Open MATLAB.
-3. Open and run `adas_longitudinal_sim.m`:
+2. Run the main simulation script:
    ```matlab
-   run('adas_longitudinal_sim.m')
+   adas_longitudinal_sim
    ```
-4. View the generated telemetry figures and the quantitative summary table in the MATLAB Command Window.
+3. To generate the **Simulink & Stateflow Model (`.slx`)**:
+   ```matlab
+   build_acc_simulink_model
+   ```
 
 ---
 
